@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -1268,52 +1268,115 @@
     </section>
     -->
 
-    <section
-      id="titans-carousel"
-      class="titans-section"
-      style="padding: 0; margin: 0"
-    >
+    <section id="titans-carousel" class="titans-section">
+      <!-- En-tête de la section -->
+      <div class="titan-section-header text-center">
+        <h2 class="titans-heading">Les 9 Titans Primordiaux</h2>
+        <p class="titans-subheading">
+          Explore les pouvoirs légendaires portés par les élus
+        </p>
+      </div>
+
+      <!-- Fond plein écran + overlay description -->
       <div class="titan-carousel-bg" id="titanCarouselBg">
         <div class="titan-description" id="titanDescription"></div>
-        <button class="carousel-btn prev" id="titanPrevBtn">&larr;</button>
-        <button class="carousel-btn next" id="titanNextBtn">&rarr;</button>
+        <div class="titan-counter" id="titanCounter">1 / 10</div>
+        <button class="carousel-btn prev" id="titanPrevBtn">&#8592;</button>
+        <button class="carousel-btn next" id="titanNextBtn">&#8594;</button>
+      </div>
+
+      <!-- Bande de miniatures cliquables -->
+      <div class="titan-thumbstrip-bar">
+        <div class="titan-thumbstrip" id="titanThumbstrip"></div>
       </div>
     </section>
 
     <!-- QUIZ -->
+    <section id="quiz" class="quiz-global-section py-5">
+      <div class="container">
+        <h2 class="section-title text-center text-danger mb-2">Quiz AoT</h2>
+        <p class="text-center text-white-50 mb-5">
+          Teste tes connaissances ou découvre quel Titan tu es !
+        </p>
 
-    <!-- Exemple d'intégration avec Bootstrap 5 -->
-    <div class="container my-5">
-      <div
-        class="row d-flex flex-row flex-wrap justify-content-center align-items-start"
-        id="snk-quizzes"
-      >
-        <div class="col-12 col-md-6 mb-4">
-          <!-- Premier quiz ici -->
-          <div class="container my-5" id="quiz-container">
-            <h2 class="mb-4">Quiz : L’Attaque des Titans</h2>
-            <div id="quiz-question" class="mb-3"></div>
-            <div id="quiz-answers" class="mb-4"></div>
-            <div id="quiz-score" class="mt-4 fw-bold"></div>
-          </div>
-        </div>
-        <div class="col-12 col-md-6 mb-4">
-          <!-- Deuxième quiz ici -->
-          <div class="snk-quiz-container">
-            <h1 class="snk-quiz-title">Quiz SNK : Quel Titan es-tu ?</h1>
-            <div class="snk-quiz-main" id="snk-quiz">
-              <div class="snk-quiz-question" id="snk-quiz-question"></div>
-              <div class="snk-quiz-choices" id="snk-quiz-choices"></div>
+        <ul
+          class="nav nav-tabs justify-content-center mb-4"
+          id="quizTabNav"
+          role="tablist"
+        >
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link quiz-nav-link active"
+              id="tab-connaissance-btn"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-connaissance"
+              type="button"
+              role="tab"
+              aria-controls="tab-connaissance"
+              aria-selected="true"
+            >
+              🎯 Quiz Connaissance
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link quiz-nav-link"
+              id="tab-titan-btn"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-titan"
+              type="button"
+              role="tab"
+              aria-controls="tab-titan"
+              aria-selected="false"
+            >
+              ⚡ Quel Titan es-tu ?
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="quizTabContent">
+          <div
+            class="tab-pane fade show active"
+            id="tab-connaissance"
+            role="tabpanel"
+            aria-labelledby="tab-connaissance-btn"
+          >
+            <div id="quiz-container">
+              <h2 class="quiz-title">Quiz : L'Attaque des Titans</h2>
+              <div id="quiz-progress-bar-wrap" class="mb-3"></div>
+              <div id="quiz-question" class="mb-3"></div>
+              <div id="quiz-answers" class="mb-4"></div>
+              <div id="quiz-score" class="mt-4 fw-bold text-center"></div>
+              <div class="text-center mt-3" id="quiz-restart-wrap"></div>
             </div>
-            <div
-              class="snk-quiz-result snk-quiz-hidden"
-              id="snk-quiz-result"
-            ></div>
+          </div>
+
+          <div
+            class="tab-pane fade"
+            id="tab-titan"
+            role="tabpanel"
+            aria-labelledby="tab-titan-btn"
+          >
+            <div class="snk-quiz-container">
+              <h2 class="snk-quiz-title">🔱 Quel Titan es-tu ?</h2>
+              <div id="snk-quiz-progress-bar-wrap" class="mb-3"></div>
+              <div class="snk-quiz-main" id="snk-quiz">
+                <div class="snk-quiz-question" id="snk-quiz-question"></div>
+                <div class="snk-quiz-choices" id="snk-quiz-choices"></div>
+              </div>
+              <div
+                class="snk-quiz-result snk-quiz-hidden"
+                id="snk-quiz-result"
+              ></div>
+              <div
+                class="text-center mt-3 snk-quiz-hidden"
+                id="snk-quiz-restart-wrap"
+              ></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
+    </section>
     <!-- Script Bootstrap et JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
